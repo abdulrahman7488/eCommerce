@@ -1,0 +1,48 @@
+@if (loading) {
+    <div class="text-center my-16">
+
+        <i class="fa fa-spinner fa-spin fa-7x"></i>
+    </div>
+
+}@else {
+
+    <div class="my-16 flex flex-wrap items-center">
+
+
+
+    <div class="w-full lg:w-1/4 text-center">
+        
+         <owl-carousel-o [options]="customOptions">
+
+    @for (slide of product?.images; track $index) {
+      <ng-template carouselSlide [id]="'slide' + $index">
+        <img [src]="slide">
+      </ng-template>
+    }
+
+  </owl-carousel-o>
+
+    </div>
+
+    <div class="w-full lg:w-3/4 ">
+        <h2 class="text-4xl font-bold mb-4">{{product?.title}}</h2>
+        <p class="text-gray-500 mb-10">{{product?.description}}</p>
+
+        <span>{{product?.category?.name}}</span>
+
+          <div class="flex justify-between items-center mb-2 ">
+           <span>{{ product?.price | egpCurrency }}</span>
+             <span>
+             <i class="fa text-sm fa-star text-yellow-400"></i>
+           <span class="text-black/50">{{ product?.ratingsAverage }}</span>
+          </span>
+        </div>
+
+        <button class="w-full bg-green-600 text-white py-1.5 rounded"><i class="fa fa-plus"></i> Add to Cart</button>
+
+    </div>
+</div>
+
+}
+
+

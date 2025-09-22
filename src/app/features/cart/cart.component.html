@@ -1,0 +1,45 @@
+<div class="my-5">
+    <div class="bg-gray-50 p-4 rounded">
+        
+       <h1 class="font-semibold text-4xl">Shop Cart</h1>
+       <span class="text-green-500 text-2xl  block mb-4" > total cart price {{cartData?.data?.totalCartPrice}}</span>
+
+       @for (item of cartData?.data?.products; track $index) {
+
+
+        <div class="flex mb-4">
+        <div class="p-0 md:px-2 md:w-1/12">
+            <img [src]="item.product.imageCover" alt="">
+            </div>
+            <div class="p-0 md:px-2 md:w-11/12 flex justify-between items-center">
+                <div class="space-y-1">
+                <p>{{item.product.title}}</p>
+                <span class="text-green-500 block"> price {{item.price}}</span>
+                <button (click)="deleteProduct(item.product._id)" class="flex gap-2 justify-items-center p-0 ">
+                    <i class="fa fa-trash"></i>
+                    <span>Remove</span>
+                </button>
+                </div>
+                <div class="space-x-1">
+                <button
+                (click)="updateProductCount(item.product._id,item.count + 1)" 
+                class="size-8 rounded border-2 cursor-pointer border-green-500 inline-flex justify-center items-center ">
+                    <i class="fa-solid fa-sm fa-plus"></i>
+                </button>
+                <span>{{item.count}}</span>
+                <button
+                (click)="updateProductCount(item.product._id,item.count - 1)" 
+                class="size-8 rounded border-2 cursor-pointer border-green-500 inline-flex justify-center items-center ">
+                     <i class="fa-solid fa-sm fa-minus"></i>
+                </button>
+                </div>
+            </div>
+        </div>
+       }
+       
+       @if (cartData?.numOfCartItems != 0) {
+                <button class="bg-red-500 rounded text-white px-4 py-2 cursor-pointer active:scale-[.98]">Clear cart</button>
+       }
+    </div>  
+ </div>
+
